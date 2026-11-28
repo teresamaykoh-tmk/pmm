@@ -1,4 +1,4 @@
-# Roadmap Translation Skill
+# Product Marketing Roadmap Planning Skill
 
 A Claude skill that helps a product marketing manager turn roadmap changes into reviewed, plain-English briefs for sales and CS, and decide which features are worth a full launch plan before any effort is spent on one.
 
