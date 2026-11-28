@@ -4,6 +4,13 @@ A Claude skill that helps a product marketing manager turn roadmap changes into 
 
 **For PMMs only.** Every output is a draft. The skill never sends anything to anyone.
 
+## In 30 seconds
+
+- **The problem:** roadmaps change constantly, and sales and CS need an accurate, plain-English version. The PMM translates by hand, and either over-promises, runs late, or builds launch plans nobody needed yet.
+- **The approach:** a stage-aware workflow with two human checkpoints. It does work only after a yes, borrows the company's own statuses and voice, and never sends anything.
+- **What to look at:** [The thinking behind it](#the-thinking-behind-it) and [Decisions I reversed](#decisions-i-reversed-and-why) show the reasoning. [`examples/tidewell/`](examples/tidewell/) shows a full run on a fictional fintech.
+- **How far it has been tested:** run end to end against a Linear workspace populated with the fictional sample data. Not tested on a real team's roadmap, and not tested on Jira, Notion or Asana.
+
 ---
 
 ## The problem
@@ -90,6 +97,23 @@ If the connection is missing, access is denied, or a read comes back empty, the 
 
 Organisations already have tone-of-voice and messaging guidelines. The skill uses them if they are available, rather than re-asking in setup and producing something off-brand.
 
+## Decisions I reversed, and why
+
+The first design was simpler and more rigid. These changes came from asking who actually uses the tool and what it costs them.
+
+| First idea | What I changed it to | Why |
+|---|---|---|
+| A fixed set of six roadmap stages | Use whatever statuses the connected tool has | Every company names and counts stages differently. A fixed model is wrong for most of them. |
+| Per-status "never say this" rules for sales | A flag list for the PMM to review | The PMM owns the message. A rulebook makes setup heavier and pretends the tool decides what sales can say. |
+| Ask the PMM to type in their statuses | Read them from the tool and ask for a confirmation | Manual setup is where tools like this die. |
+| Ask about tone and jargon in setup | Use the organisation's own messaging and tone skills | Those already exist, and re-asking produces off-brand drafts. |
+| Ask how often the roadmap changes, and how often to run | Run on demand, with a schedule as an optional add-on | Neither answer changes the workflow. Fewer questions, same result. |
+| Build the plan automatically at the trigger status | Ask a yes or no first | A plan nobody needs yet wastes the PMM's attention and tokens. |
+| Synthesise every item, then sort by stage | Sort by stage first | Synthesising everything wastes effort on items that only need one line. |
+| A single "no" ends the conversation about an item | Record each trigger separately | Declining an early check should not block a later full plan. |
+
+Not changed, because it was right from the start: nothing is sent automatically. This is a PMM tool, and every output is a draft for review.
+
 ## What it covers in the full action plan
 
 The plan follows the way a launch is actually prepared:
@@ -110,6 +134,25 @@ The plan follows the way a launch is actually prepared:
 - Competitive intelligence and market analysis
 - Voice-of-customer and proof-of-demand gathering
 - Expectation setting: what to say, and when not to say it
+
+## How I would know it works
+
+These are the measures I would track on a real team. I have not collected any, because the skill has only been run on sample data.
+
+- Time from a roadmap change to sales and CS being briefed.
+- Share of launches where enablement material was ready before beta.
+- Cases where a date was quoted for an item that was not confirmed.
+- How much of each draft the PMM keeps, which shows whether the drafts are useful or just noise.
+- Full plans built and never used. This number should fall as the yes or no question does its job.
+
+## Limitations and risks
+
+- **It is only as good as the roadmap data.** Stale statuses or empty notes produce weak briefs. The checkpoints and the flag list exist to catch this, but they do not remove it.
+- **Demand evidence is a sample.** Ten conversations show that a need exists, not how large it is. The skill says so in its output.
+- **Competitor facts can be out of date.** The skill cites sources and marks confidence, and leaves verification to the PMM.
+- **Quotes must be real.** The skill is instructed never to invent or paraphrase a quote as a direct one. If no recording tool is connected, it says so and does not fill the gap.
+- **A wrong trigger choice gives wrong timing.** If the PMM picks a late status for full plans, lead-time risk goes up. The skill warns about this, but the choice is theirs.
+- **Narrow testing.** Tested against Linear, on fictional data. Other tools and real roadmaps may behave differently.
 
 ## Setup
 
