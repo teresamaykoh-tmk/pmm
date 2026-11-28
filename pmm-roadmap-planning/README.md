@@ -1,4 +1,4 @@
-# Product Marketing Roadmap Planning Skill
+# PMM Roadmap Planning
 
 A Claude skill that helps a product marketing manager turn roadmap changes into reviewed, plain-English briefs for sales and CS, and decide which features are worth a full launch plan before any effort is spent on one.
 
@@ -127,7 +127,7 @@ The plan follows the way a launch is actually prepared:
 
 ## PMM skills this encodes
 
-- Roadmap translation and cross-functional communication
+- Roadmap planning and cross-functional communication
 - Positioning and messaging
 - Go-to-market and launch planning, including lead-time awareness
 - Sales enablement
@@ -171,7 +171,7 @@ These are the measures I would track on a real team. I have not collected any, b
 ## Repo structure
 
 ```
-roadmap-translation/
+pmm-roadmap-planning/
 ├── SKILL.md              # The skill's instructions
 ├── README.md             # This file
 └── examples/

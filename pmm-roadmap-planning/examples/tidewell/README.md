@@ -1,6 +1,6 @@
 # Sample run: Tidewell (fictional)
 
-This folder shows one full run of the roadmap translation skill, start to finish, so you can see what it produces without installing anything.
+This folder shows one full run of the PMM Roadmap Planning skill, start to finish, so you can see what it produces without installing anything.
 
 **Everything here is invented.** Tidewell, its roadmap, its customers, its call recordings, its competitors, its prices and its quotes are all made up. Nothing is taken from a real company. The competitor facts and customer quotes in particular are illustrations of the *format* the skill produces, not evidence about any real market.
 

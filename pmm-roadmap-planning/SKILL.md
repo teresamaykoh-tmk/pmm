@@ -1,9 +1,9 @@
 ---
-name: roadmap-translation
+name: pmm-roadmap-planning
 description: Helps a product marketing manager turn product roadmap updates into reviewed, plain-English briefs for sales and CS. Reads the roadmap tool through MCP, detects what changed, sorts items by stage, and asks before building launch plans. Use when the PMM asks for a roadmap update, roadmap brief, what changed on the roadmap, sales or CS enablement from the roadmap, or a launch action plan for a feature.
 ---
 
-# Roadmap translation
+# PMM Roadmap Planning
 
 A workflow for product marketing managers (PMMs). It reads product roadmap updates, works out what changed and where each item stands, and drafts translated briefs for internal teams (sales, CS) and, optionally, clients.
 
@@ -46,7 +46,7 @@ Show what was found. The PMM confirms or corrects.
 6. Whether to also draft a client-ready version, or internal only.
 7. Where drafts are saved for review (document, folder or page).
 
-Save the answers to a config file (`roadmap-translation.config.md`) in the PMM's chosen location, and reuse it on later runs. Offer to change any answer at any time.
+Save the answers to a config file (`pmm-roadmap-planning.config.md`) in the PMM's chosen location, and reuse it on later runs. Offer to change any answer at any time.
 
 ### Defaults, not questions
 

@@ -8,7 +8,7 @@ Claude skills and tools for product marketing managers, designed around how the 
 
 | Folder | What it does |
 |---|---|
-| [`roadmap-translation/`](roadmap-translation/) | A skill that turns roadmap updates into reviewed, plain-English briefs for sales and CS, and decides which features are worth a full launch plan before any effort is spent. Includes a worked example with a fictional fintech. |
+| [`pmm-roadmap-planning/`](pmm-roadmap-planning/) | A skill that turns roadmap updates into reviewed, plain-English briefs for sales and CS, and decides which features are worth a full launch plan before any effort is spent. Includes a worked example with a fictional fintech. |
 
 More tools will be added here.
 

@@ -33,7 +33,7 @@ Shown to the PMM to confirm. The PMM confirmed all three.
 ## Saved config
 
 ```
-roadmap-translation.config.md
+pmm-roadmap-planning.config.md
 
 tool: Linear
 project: Tidewell / Product roadmap
